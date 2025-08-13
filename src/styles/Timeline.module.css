@@ -1,0 +1,131 @@
+.timelineContainer {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 0;
+}
+
+.timelineLine {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(to bottom, 
+    transparent 0%, 
+    rgba(166, 129, 252, 0.3) 10%, 
+    rgba(166, 129, 252, 0.3) 90%, 
+    transparent 100%);
+}
+
+.timelineItem {
+  width: 100%;
+  margin-bottom: 4rem;
+  position: relative;
+}
+
+.timelineItem.left {
+  padding-right: 50%;
+  text-align: right;
+}
+
+.timelineItem.right {
+  padding-left: 50%;
+}
+
+.timelineContent {
+  position: relative;
+  background: rgba(30, 30, 36, 0.7);
+  border-radius: 16px;
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.timelineItem:hover .timelineContent {
+  background: rgba(40, 40, 48, 0.8);
+  border-color: rgba(166, 129, 252, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.milestoneMarker {
+  position: absolute;
+  top: 20px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #a78bfa;
+  box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.2);
+}
+
+.timelineItem.left .milestoneMarker {
+  right: -56px;
+}
+
+.timelineItem.right .milestoneMarker {
+  left: -56px;
+}
+
+.eventYear {
+  display: flex;
+  align-items: center;
+  color: #a78bfa;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.timelineItem.left .eventYear {
+  justify-content: flex-end;
+}
+
+.yearIcon {
+  margin-right: 0.5rem;
+}
+
+.eventTitle {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+.eventDescription {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+  .timelineItem.left,
+  .timelineItem.right {
+    padding-left: 70px;
+    padding-right: 20px;
+    text-align: left;
+  }
+  
+  .timelineLine {
+    left: 35px;
+  }
+  
+  .timelineItem.left .milestoneMarker,
+  .timelineItem.right .milestoneMarker {
+    left: -35px;
+    right: auto;
+  }
+}
+
+@media (max-width: 576px) {
+  .timelineContent {
+    padding: 1.5rem;
+  }
+  
+  .eventTitle {
+    font-size: 1.1rem;
+  }
+  
+  .eventDescription {
+    font-size: 0.9rem;
+  }
+}
